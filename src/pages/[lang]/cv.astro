@@ -5,6 +5,7 @@ import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/noto-naskh-arabic';
 import '@fontsource-variable/noto-sans-arabic';
 import '../../styles/global.css';
+import { sitePath } from '../../paths';
 import instructor from '../../data/instructor.json';
 import { cvPdf, instructorCopy as copy } from '../../data/instructor-copy';
 import { languages, local, url, type Copy, type Lang } from '../../content';
@@ -24,7 +25,7 @@ const title = instructor.name[lang] + ' | ' + t(copy.cv);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>{title}</title>
-    <link rel="icon" href="/images/brand/logo-symbol-reference.png" type="image/png" />
+    <link rel="icon" href={sitePath('images/brand/logo-symbol-reference.png')} type="image/png" />
     <link rel="alternate" hreflang={other} href={url(other,'cv')} />
   </head>
   <body>
@@ -35,7 +36,7 @@ const title = instructor.name[lang] + ' | ' + t(copy.cv);
     </nav>
     <main class="cv-sheet">
       <header class="cv-header">
-        <img src="/images/brand/logo-horizontal-reference.png" width="147" height="38" alt="MR.ARCH Academy" />
+        <img src={sitePath('images/brand/logo-horizontal-reference.png')} width="147" height="38" alt="MR.ARCH Academy" />
         <p class="eyebrow">{t(copy.cv)}</p>
         <h1>{instructor.name[lang]}</h1>
         <p class="cv-role">{instructor.professionalTitle[lang]}</p>

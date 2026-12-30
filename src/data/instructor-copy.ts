@@ -1,4 +1,5 @@
 import type { Lang } from '../content';
+import { sitePath } from '../paths';
 
 export const instructorCopy = {
   shortBio: [
@@ -25,4 +26,4 @@ export const instructorCopy = {
   download: ['Download CV (PDF)', 'تنزيل السيرة الذاتية (PDF)'],
 } as const;
 
-export const cvPdf = (lang: Lang) => `/cv/firas-alsaghir-${lang}.pdf`;
+export const cvPdf = (lang: Lang) => sitePath(`cv/firas-alsaghir-${lang}.pdf`);

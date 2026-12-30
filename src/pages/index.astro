@@ -1,3 +1,5 @@
 ---
-return Astro.redirect('/en/', 302);
+import { url } from '../content';
+
+return Astro.redirect(url('en'), 302);
 ---

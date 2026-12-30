@@ -1,10 +1,11 @@
 import studentManifest from './data/student-work.json';
+import { sitePath } from './paths';
 
 export const languages = ['en', 'ar'] as const;
 export type Lang = typeof languages[number];
 export type Copy = readonly [string, string];
 export const local = (lang: Lang, pair: Copy) => pair[lang === 'ar' ? 1 : 0];
-export const url = (lang: Lang, path = '') => `/${lang}/${path ? path + '/' : ''}`;
+export const url = (lang: Lang, path = '') => sitePath(`${lang}/${path ? path + '/' : ''}`);
 
 export const pages = {
   '': ['Home', 'الرئيسية'],

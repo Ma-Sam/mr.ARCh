@@ -22,7 +22,13 @@ Set SITE_URL to the verified canonical HTTPS origin in the build environment. On
 
 The approved phone, WhatsApp link and city are maintained in src/data/contact.ts. Registration and contact use those direct channels. An existing course enquiry link adds its localized course name to a WhatsApp draft on the registration page.
 
-## GitHub and Vercel
+## GitHub Pages
+
+The [deployment workflow](.github/workflows/deploy.yml) uses Astro’s official GitHub Action to check, build, and upload the site, then deploys it to [the project URL](https://ma-sam.github.io/mr.ARCh/). In the repository’s **Settings → Pages**, select **GitHub Actions** as the source. Pushes to `main` trigger deployment. You can also run the workflow manually from `main`.
+
+The workflow sets `DEPLOY_TARGET=github-pages`, which activates the case-sensitive `/mr.ARCh/` base path and the GitHub Pages canonical origin. For a local simulation, set the same variable before running `npm run build` and `npm run preview`, then open `/mr.ARCh/` on the preview server. Leave the variable unset for localhost and Vercel. [Astro GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/)
+
+## Vercel
 
 1. After approval, create a GitHub repository and push the source and package-lock.json. Keep .env files, build output and dependencies out of the repository.
 2. Import the GitHub repository into Vercel. Choose the Astro preset, Node.js 24 and the repository root as the project root.

@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import Visual from './Visual.astro';
 import { getVisual } from '../media';
+import { sitePath } from '../paths';
 import { local, type Entry, type Copy, type Lang } from '../content';
 
 interface Props { frames: NonNullable<Entry['gallery']>; videos?: Entry['videos']; lang: Lang; }
@@ -13,7 +14,7 @@ const images = await Promise.all(frames.map(async frame => {
 }));
 const clips = await Promise.all(videos.map(async clip => {
   const source = getVisual(clip.poster);
-  return {...clip, preview:await getImage({src:source,width:source.width,format:'webp'})};
+  return {...clip, src:sitePath(clip.src), preview:await getImage({src:source,width:source.width,format:'webp'})};
 }));
 ---
 <student-gallery>

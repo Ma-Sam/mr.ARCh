@@ -4,6 +4,7 @@ import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/noto-naskh-arabic';
 import '@fontsource-variable/noto-sans-arabic';
 import '../styles/global.css';
+import { sitePath } from '../paths';
 import { local, nav, pages, url, type Lang, type Page } from '../content';
 interface Props { lang: Lang; path: string; page: Page; heading: string; description: string; error?: boolean; }
 const { lang, path, page, heading, description, error = false } = Astro.props;
@@ -12,6 +13,7 @@ const other = lang === 'ar' ? 'en' : 'ar';
 const canonical = Astro.site && new URL(url(lang, path), Astro.site);
 const alternate = Astro.site && new URL(url(other, path), Astro.site);
 const title = heading + ' | MR.ARCH Academy';
+const logo = sitePath('images/brand/logo-horizontal-reference.png');
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -21,7 +23,7 @@ const title = heading + ' | MR.ARCH Academy';
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0B2442" />
-    <link rel="icon" href="/images/brand/logo-symbol-reference.png" type="image/png" />
+    <link rel="icon" href={sitePath('images/brand/logo-symbol-reference.png')} type="image/png" />
     {error && <meta name="robots" content="noindex" />}
     {!error && canonical && alternate && <>
       <link rel="canonical" href={canonical} />
@@ -29,7 +31,7 @@ const title = heading + ' | MR.ARCH Academy';
       <link rel="alternate" hreflang={other} href={alternate} />
       <link rel="alternate" hreflang="x-default" href={new URL(url('en', path), canonical)} />
       <meta property="og:url" content={canonical} />
-      <meta property="og:image" content={new URL('/images/brand/logo-horizontal-reference.png', canonical)} />
+      <meta property="og:image" content={new URL(logo, canonical)} />
       <meta property="og:image:alt" content="MR.ARCH Academy" />
     </>}
     <meta property="og:type" content="website" />
@@ -42,7 +44,7 @@ const title = heading + ' | MR.ARCH Academy';
     <a class="skip button" href="#main">{t(['Skip to content','انتقل إلى المحتوى'])}</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href={url(lang)}><img src="/images/brand/logo-horizontal-reference.png" alt="MR.ARCH Academy" width="294" height="75" /></a>
+        <a class="brand" href={url(lang)}><img src={logo} alt="MR.ARCH Academy" width="294" height="75" /></a>
         <nav class="desktop-nav" aria-label={t(['Main navigation','التنقّل الرئيسي'])}>
           {nav.map(key => <a href={url(lang,key)} aria-current={page === key ? path === key ? 'page' : 'location' : undefined}>{t(pages[key])}</a>)}
         </nav>
@@ -63,7 +65,7 @@ const title = heading + ' | MR.ARCH Academy';
     <footer class="site-footer dark">
       <div class="wrap">
         <div class="footer-grid">
-          <div><a class="brand" href={url(lang)}><img src="/images/brand/logo-horizontal-reference.png" alt="MR.ARCH Academy" width="294" height="75" /></a><p>{t(['Architecture education and professional practice.','تعلّم العمارة وطوّر أفكارك من الرسم الأول إلى عرض المشروع.'])}</p></div>
+          <div><a class="brand" href={url(lang)}><img src={logo} alt="MR.ARCH Academy" width="294" height="75" /></a><p>{t(['Architecture education and professional practice.','تعلّم العمارة وطوّر أفكارك من الرسم الأول إلى عرض المشروع.'])}</p></div>
           <div><h2>{t(['Explore','استكشف'])}</h2>{nav.filter(key => key !== 'contact').map(key => <a href={url(lang,key)}>{t(pages[key])}</a>)}</div>
           <div><h2>{t(pages.contact)}</h2><a href={url(lang,'contact')}>{t(['Contact the academy','راسل الأكاديمية'])}</a></div>
           <div><h2>{t(['Information','روابط مفيدة'])}</h2><a href={url(lang,'register')}>{t(pages.register)}</a><a href={url(lang,'privacy')}>{t(pages.privacy)}</a><a lang={other} hreflang={other} href={url(other,path)}>{t(['العربية','English'])}</a></div>

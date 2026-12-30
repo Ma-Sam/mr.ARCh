@@ -1,14 +1,17 @@
 ---
 import Layout from '../components/Layout.astro';
+import { url } from '../content';
 ---
 <Layout lang="en" path="404" page="404" heading="Page not found" description="The requested page could not be found." error>
   <div class="wrap section prose" data-not-found>
-    <section data-en><p class="eyebrow">404</p><h1>Page not found</h1><p>The requested page could not be found.</p><a class="button" href="/en/">English home</a></section>
-    <section data-ar lang="ar" dir="rtl"><h2>الصفحة غير موجودة</h2><p>لم نجد الصفحة التي تبحث عنها. ارجع للرئيسية وتابع من هناك.</p><a class="button" href="/ar/">ارجع للرئيسية</a></section>
+    <section data-en><p class="eyebrow">404</p><h1>Page not found</h1><p>The requested page could not be found.</p><a class="button" href={url('en')}>English home</a></section>
+    <section data-ar lang="ar" dir="rtl"><h2>الصفحة غير موجودة</h2><p>لم نجد الصفحة التي تبحث عنها. ارجع للرئيسية وتابع من هناك.</p><a class="button" href={url('ar')}>ارجع للرئيسية</a></section>
   </div>
 </Layout>
 <script>
-  if (location.pathname.startsWith('/ar/')) {
+  import { sitePath } from '../paths';
+
+  if (location.pathname.startsWith(sitePath('ar/'))) {
     document.documentElement.lang = 'ar';
     document.documentElement.dir = 'rtl';
     document.title = 'الصفحة غير موجودة | MR.ARCH Academy';
