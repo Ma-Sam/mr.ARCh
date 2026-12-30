@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import { getVisual } from '../media';
+
+interface Props { name: string; alt: string; priority?: boolean; sizes?: string; }
+const { name, alt, priority = false, sizes = '(min-width: 1024px) 48vw, 100vw' } = Astro.props;
+const source = getVisual(name);
+const widths = [...new Set([360, 640, 960, 1280].map(width => Math.min(width, source.width)))];
+---
+<Image src={source} alt={alt} widths={widths} sizes={sizes} format="webp" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />

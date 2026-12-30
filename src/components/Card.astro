@@ -1,0 +1,26 @@
+---
+import Visual from './Visual.astro';
+import { local, url, type Lang, type Page, type Entry } from '../content';
+interface Props { entry: Entry; lang: Lang; section: Extract<Page, 'portfolio' | 'courses' | 'student-works'>; catalog?: boolean; }
+const { entry, lang, section } = Astro.props;
+const t = (pair: Parameters<typeof local>[1]) => local(lang, pair);
+const Heading = Astro.props.catalog ? 'h2' : 'h3';
+const course = section === 'courses';
+const student = Boolean(entry.gallery);
+const destination = student ? 'student-works' : section;
+const kind = student ? 'student' : course ? 'sample' : 'concept';
+---
+<article class:list={['card', { 'course-card': course }]} data-card data-kind={kind} data-category={t(entry.category)} data-level={entry.level && t(entry.level)} data-search={[t(entry.title), t(entry.category), t(entry.description), entry.level && t(entry.level), entry.slug.replaceAll('-', ' ')].join(' ')}>
+  <a class="card-link" href={url(lang, destination + '/' + entry.slug)}>
+    <div class="card-media"><Visual name={entry.image} alt={t(entry.alt)} sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw" /></div>
+    <div class="card-copy">
+      <p class="eyebrow">{student ? t(['Student Work','أعمال الطلاب']) : course && entry.level ? t(entry.level) : t(entry.category) + ' / ' + t(['Concept','دراسة تصوّرية'])}</p>
+      <Heading>{t(entry.title)}</Heading>
+      {student && <p class="meta">{t(entry.category)}</p>}
+      <div class="card-bottom">
+        {course && <span>{t(['Sample outline','محتوى مقترح'])}</span>}
+        <span class="card-action">{course && t(['View outline','شاهد محتوى الدورة'])} <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+    </div>
+  </a>
+</article>

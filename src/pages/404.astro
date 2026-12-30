@@ -1,0 +1,22 @@
+---
+import Layout from '../components/Layout.astro';
+---
+<Layout lang="en" path="404" page="404" heading="Page not found" description="The requested page could not be found." error>
+  <div class="wrap section prose" data-not-found>
+    <section data-en><p class="eyebrow">404</p><h1>Page not found</h1><p>The requested page could not be found.</p><a class="button" href="/en/">English home</a></section>
+    <section data-ar lang="ar" dir="rtl"><h2>الصفحة غير موجودة</h2><p>لم نجد الصفحة التي تبحث عنها. ارجع للرئيسية وتابع من هناك.</p><a class="button" href="/ar/">ارجع للرئيسية</a></section>
+  </div>
+</Layout>
+<script>
+  if (location.pathname.startsWith('/ar/')) {
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
+    document.title = 'الصفحة غير موجودة | MR.ARCH Academy';
+    // Keep the shared English navigation explicitly marked on this bilingual fallback.
+    document.querySelectorAll('header, footer, .skip').forEach(element => element.setAttribute('lang', 'en'));
+    document.querySelector('[data-en]')?.setAttribute('lang','en');
+    document.querySelector('[data-en]')?.setAttribute('dir','ltr');
+    const arabic = document.querySelector('[data-ar]');
+    if (arabic) arabic.parentElement?.prepend(arabic);
+  }
+</script>

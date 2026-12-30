@@ -1,0 +1,52 @@
+---
+import { courses, local, pages, sampleCourses, studentWorks, url, type Lang } from '../content';
+import Visual from './Visual.astro';
+import Card from './Card.astro';
+import instructor from '../data/instructor.json';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (pair: Parameters<typeof local>[1]) => local(lang, pair);
+const featured = studentWorks.filter(project => project.featured);
+const feature = featured[0] ?? studentWorks[0];
+---
+<section class="hero dark">
+  <div class="hero-copy">
+    <p class="eyebrow">{t(['Architecture / Education / Practice','تعلّم العمارة بالتطبيق'])}</p>
+    <h1>{t(['Design with intention.','حوّل فكرتك إلى تصميم'])}</h1>
+    <p>{t(['Explore architectural training with Firas Alsaghir and see student design work at MR.ARCH Academy.','طوّر مهاراتك المعمارية مع فراس الصغير، وشاهد كيف يحوّل الطلاب أفكارهم إلى مشاريع في أكاديمية MR.ARCH.'])}</p>
+    <div class="actions">
+      <a class="button" href={url(lang,'courses')}>{t(['Explore courses','استكشف الدورات'])}</a>
+      <a class="button outline" href={url(lang,'student-works')}>{t(['View student works','شاهد أعمال الطلاب'])}</a>
+    </div>
+  </div>
+  <figure class="hero-image"><Visual name={feature.image} alt={t(feature.alt)} priority /><figcaption>{t(['Student Work','أعمال الطلاب'])}</figcaption></figure>
+</section>
+<section class="wrap section intro-split">
+  <div>
+    <h2>{t(['The craft of architecture.','من أول فكرة إلى عرض مشروعك'])}</h2>
+    <p>{t(['Firas Alsaghir brings architectural design, BIM coordination, site experience and 3D visualization to his training.','في أكاديمية MR.ARCH، استكشف كيف تنتقل من رسم فكرتك إلى بناء نموذج للمبنى وعرضه بصور واضحة. يشاركك فراس الصغير خبرته في التصميم والعمل الميداني لتربط ما تتعلّمه بالممارسة.'])}</p>
+    <a class="text-link" href={url(lang,'professor')}>{t(['Meet the instructor','تعرّف على فراس'])} <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="intro-image"><Visual name={feature.gallery?.[2]?.image ?? feature.image} alt="" /></div>
+</section>
+<section class="wrap section section-rule">
+  <div class="section-head"><h2>{t(['Design studies from the studio','اكتشف إبداعات طلابنا'])}</h2><a class="text-link" href={url(lang,'student-works')}>{t(['Browse student works','كل أعمال الطلاب'])} <span class="arrow" aria-hidden="true">→</span></a></div>
+  <div class="intro-split">
+    <Card entry={feature} {lang} section="student-works" />
+    <div><p>{t(feature.description)}</p></div>
+  </div>
+  {featured.length > 1 && <div class="cards featured-projects">{featured.slice(1).map(entry => <Card {entry} {lang} section="student-works" />)}</div>}
+</section>
+<section class="dark">
+  <div class="wrap section banner">
+    <div><h2>{t(['Learning through practice.','تعلّم وأنت تصمّم'])}</h2><p>{t(['Studio work brings together site analysis, design iteration and presentation.','ابدأ بفهم الموقع، وجرّب أكثر من حل، ثم تعلّم كيف تعرض فكرتك بوضوح.'])}</p></div>
+    <div><h2>{t(['Explore training topics.','ما المهارة التي تريد تطويرها؟'])}</h2><a class="button" href={url(lang,'register')}>{t(pages.register)}</a></div>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="section-head"><h2>{t(['Training areas','مهارات يمكنك تطويرها'])}</h2><a class="text-link" href={url(lang,'courses')}>{t(['Browse courses','تصفّح الدورات'])} <span class="arrow" aria-hidden="true">→</span></a></div>
+  <ul class="tag-list">{instructor.trainingAreas[lang].map(topic => <li>{topic}</li>)}</ul>
+  <h3>{t(['Sample course outlines','أمثلة على محتوى الدورات'])}</h3>
+  <p class="meta">{t(sampleCourses)}</p>
+  <div class="cards">{courses.map(entry => <Card {entry} {lang} section="courses" />)}</div>
+</section>

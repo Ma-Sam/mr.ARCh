@@ -1,0 +1,80 @@
+---
+import { academyContact } from '../data/contact';
+import { courses, local, type Lang } from '../content';
+
+interface Props { lang: Lang; courseAware?: boolean; }
+const { lang, courseAware = false } = Astro.props;
+const t = (copy: Parameters<typeof local>[1]) => local(lang, copy);
+const courseNames = courseAware
+  ? JSON.stringify(Object.fromEntries(courses.map(course => [course.slug, t(course.title)])))
+  : undefined;
+const message = t([
+  'Hello Firas, I’m interested in {course}. Could you share the available dates and course details? Thank you.',
+  'مرحبًا مهندس فراس، مهتم بدورة «{course}». ممكن تخبرني عن مواعيدها وتفاصيلها؟ شكرًا!',
+]);
+---
+<section class="direct-contact dark" aria-labelledby="direct-contact-heading"
+  data-course-names={courseNames} data-whatsapp-message={courseAware ? message : undefined}>
+  <div>
+    <p class="eyebrow">{t(['Instructor', 'المدرّب'])}</p>
+    <h2 id="direct-contact-heading">{t(academyContact.instructor)}</h2>
+    <p>{t(academyContact.location)}</p>
+    <p class="direct-number"><bdi>{academyContact.phone}</bdi></p>
+  </div>
+  <div class="direct-contact-actions">
+    {courseAware && <p class="course-interest" data-course-interest hidden>
+      {t(['Interested in:', 'الدورة التي تهمّك:'])} <bdi data-course-name></bdi>
+    </p>}
+    <div class="actions">
+      <a class="button" href={academyContact.whatsapp} data-whatsapp>{t(['Contact us on WhatsApp', 'تواصل عبر واتساب'])}</a>
+      <a class="button outline" href={academyContact.telephone}>{t(['Call us', 'اتصل بنا'])}</a>
+    </div>
+  </div>
+</section>
+<script>
+  const contact = document.querySelector<HTMLElement>('[data-course-names]');
+  const courseSlug = new URLSearchParams(location.search).get('course');
+  if (contact?.dataset.courseNames && courseSlug) {
+    const names = new Map<string, string>(Object.entries(JSON.parse(contact.dataset.courseNames)));
+    const course = names.get(courseSlug);
+    const whatsapp = contact.querySelector<HTMLAnchorElement>('[data-whatsapp]');
+    const message = contact.dataset.whatsappMessage;
+
+    if (course && whatsapp && message) {
+      const link = new URL(whatsapp.href);
+      link.searchParams.set('text', message.replace('{course}', course));
+      whatsapp.href = link.href;
+
+      const interest = contact.querySelector<HTMLElement>('[data-course-interest]');
+      const name = interest?.querySelector('[data-course-name]');
+      if (interest && name) {
+        name.textContent = course;
+        interest.hidden = false;
+      }
+
+      document.querySelectorAll<HTMLAnchorElement>('a[hreflang][href$="/register/"]').forEach(switcher => {
+        const destination = new URL(switcher.href);
+        destination.searchParams.set('course', courseSlug);
+        switcher.href = destination.pathname + destination.search;
+      });
+    }
+  }
+</script>
+<style>
+  .direct-contact {
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    gap:clamp(1.5rem,5vw,5rem);
+    align-items:center;
+    padding:clamp(1.25rem,5vw,4rem);
+  }
+  .direct-contact h2 { font-size:clamp(1.75rem,4vw,3.8rem); margin-block-end:.35em; }
+  .direct-number { color:var(--silver); font-size:clamp(1.1rem,2.2vw,1.5rem); font-weight:700; font-variant-numeric:tabular-nums; }
+  .direct-contact-actions { border-inline-start:1px solid #c1d3de66; padding-inline-start:clamp(1.25rem,3vw,2.5rem); }
+  .course-interest { color:var(--silver); overflow-wrap:anywhere; }
+  @media (max-width:767px) {
+    .direct-contact { grid-template-columns:minmax(0,1fr); }
+    .direct-contact-actions { border-inline-start:0; border-block-start:1px solid #c1d3de66; padding:1.25rem 0 0; }
+  }
+  @media (max-width:420px) { .direct-contact .actions .button { flex:1 1 100%; } }
+</style>

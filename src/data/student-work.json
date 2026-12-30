@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "architectural-complex-study",
+    "title": {
+      "ar": "تصميم مجمّع معماري",
+      "en": "Architectural Complex Design Study"
+    },
+    "category": {
+      "en": "Architectural Complex & Public Realm",
+      "ar": "مجمّع معماري ومساحات عامة"
+    },
+    "summary": {
+      "en": "A visualization study of a landscaped architectural complex. Aerial views establish the relationship between curved buildings, plazas and water features. Ground-level views examine shaded walkways, glazed façades and lighting from day to dusk.",
+      "ar": "خذ جولة في هذا التصميم وشاهد كيف تربط المسارات بين المباني المنحنية والساحات والمياه. قارن بين مشاهد النهار والمساء، ولاحظ كيف تغيّر الإضاءة شكل الواجهات والممرات المظلّلة."
+    },
+    "credit": null,
+    "cover": "student-work/architectural-complex-study/01-aerial-day.webp",
+    "gallery": [
+      {
+        "image": "student-work/architectural-complex-study/01-aerial-day.webp",
+        "alt": {
+          "ar": "لقطة جوية نهارية للمبنى الرئيسي والممرات ومواقف السيارات",
+          "en": "Daytime aerial view of the main building, walkways and parking"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/02-masterplan-night.webp",
+        "alt": {
+          "ar": "لقطة جوية ليلية تُظهر المباني والساحات وهي مضاءة",
+          "en": "Nighttime aerial view of the complex, buildings, plazas and lighting"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/03-aerial-landscape.webp",
+        "alt": {
+          "ar": "لقطة من الأعلى تُظهر الأسطح المنحنية والمياه والمساحات الخضراء",
+          "en": "Aerial view of curved roofs, water features and landscaped grounds"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/04-building-night.webp",
+        "alt": {
+          "ar": "المبنى المنحني ليلًا وواجهته الزجاجية المضيئة",
+          "en": "Night view of the curved building and illuminated glazing"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/05-plaza-day.webp",
+        "alt": {
+          "ar": "الساحات والنوافير نهارًا من تحت الممر المظلّل",
+          "en": "Daytime view from a shaded walkway toward plazas and fountains"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/06-plaza-night.webp",
+        "alt": {
+          "ar": "الممر المغطّى ليلًا والواجهات المضيئة حول الساحة",
+          "en": "Night view of the covered plaza and illuminated façades"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/07-elevation-day.webp",
+        "alt": {
+          "ar": "واجهة المبنى نهارًا بخطوط أفقية وزجاج أزرق",
+          "en": "Daytime architectural elevation with horizontal forms and blue glazing"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/08-elevation-dusk.webp",
+        "alt": {
+          "ar": "مشهد واسع لواجهات المجمّع عند الغروب",
+          "en": "Panoramic elevation of the buildings at dusk"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/illuminated-glass-entry-drive.jpg",
+        "alt": {
+          "en": "Illuminated glazed entrance and covered arrival drive at blue hour",
+          "ar": "مدخل زجاجي مضاء وطريق وصول مغطّى بعد الغروب"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/courtyard-walkways-at-dusk.jpg",
+        "alt": {
+          "en": "Low-lit courtyard paths between buildings with tall glazed bays",
+          "ar": "ممرات فناء بإضاءة هادئة بين مبانٍ بنوافذ طويلة"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/curved-water-feature-at-dusk.jpg",
+        "alt": {
+          "en": "Curving water feature and lit tree between building wings at dusk",
+          "ar": "حوض ماء منحنٍ وشجرة مضاءة بين أجنحة المباني عند الغروب"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/central-sculpture-at-dusk.jpg",
+        "alt": {
+          "en": "Illuminated sculptural centerpiece framed by plaza fountains at dusk",
+          "ar": "منحوتة مضاءة في وسط الساحة وحولها نوافير عند الغروب"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/shaded-circular-seating-pavilion.jpg",
+        "alt": {
+          "en": "Circular seating under a shaded pavilion with an open roof center",
+          "ar": "مقاعد دائرية تحت مظلّة تتوسّطها فتحة في السقف"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/pedestrian-axis-and-plaza-day.jpg",
+        "alt": {
+          "en": "Daytime pedestrian axis opening onto a plaza between glazed façades",
+          "ar": "ممر للمشاة يقود إلى ساحة بين واجهات زجاجية نهارًا"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/close-elevation-blue-glazing.jpg",
+        "alt": {
+          "en": "Close elevation of layered blue glazing and curved white bands",
+          "ar": "لقطة قريبة لواجهة تجمع الزجاج الأزرق والخطوط البيضاء المنحنية"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/central-plaza-and-pavilions-aerial.jpg",
+        "alt": {
+          "en": "Aerial view of the central plaza, sculptural centerpiece and round pavilions",
+          "ar": "لقطة جوية للساحة المركزية والمنحوتة والمظلّات الدائرية"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/illuminated-oval-building-aerial.jpg",
+        "alt": {
+          "en": "Night aerial view of the oval building and its illuminated curved paths",
+          "ar": "لقطة جوية ليلية للمبنى البيضوي والممرات المنحنية حوله"
+        }
+      },
+      {
+        "image": "student-work/architectural-complex-study/curved-building-and-pools-day.jpg",
+        "alt": {
+          "en": "Daytime view of a curved building above landscaped pools and paths",
+          "ar": "المبنى المنحني نهارًا، وأمامه أحواض مياه وممرات بين المساحات الخضراء"
+        }
+      }
+    ],
+    "featured": true,
+    "videos": [
+      {
+        "src": "/media/student-work/architectural-complex-study/architectural-complex-walkthrough.mp4",
+        "poster": "student-work/architectural-complex-study/walkthrough-poster.webp",
+        "title": {
+          "en": "Architectural Complex Walkthrough",
+          "ar": "جولة في المجمّع المعماري"
+        },
+        "description": {
+          "en": "The clip moves from an aerial view of the landscaped complex to the central sculpture, a glazed façade beside fountains, and a close view of the rounded building before returning to an aerial overview.",
+          "ar": "ابدأ من الأعلى لتأخذ فكرة عن توزيع المباني والساحات. ثم اقترب من المنحوتة في وسط الساحة، وشاهد النوافير بجانب الواجهة الزجاجية والمبنى المنحني قبل العودة إلى اللقطة الشاملة."
+        }
+      }
+    ]
+  }
+]

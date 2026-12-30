@@ -1,0 +1,149 @@
+{
+  "name": {
+    "ar": "فراس الصغير",
+    "en": "Firas Alsaghir"
+  },
+  "professionalTitle": {
+    "ar": "مهندس معماري | مختص بنمذجة معلومات البناء (BIM) | مدرّب معماري وبرمجيات",
+    "en": "Architect | BIM Modeler | Architectural & Software Instructor"
+  },
+  "bio": {
+    "ar": "فراس الصغير مهندس معماري ومختص بنمذجة معلومات البناء، يجمع بين التصميم المعماري والخبرة الميدانية والإظهار ثلاثي الأبعاد. يعمل على تطوير النماذج والمخططات التنفيذية والتنسيق المعماري وحصر الكميات، إلى جانب تقديم التدريب في التصميم المعماري وبرامج النمذجة والإظهار. وتشير سيرته الذاتية إلى تدريب أكثر من 100 طالب في تخصصات العمارة والهندسة من عدد من الجامعات السورية.",
+    "en": "Firas Alsaghir is an architect and BIM modeler whose work combines architectural design, site experience and 3D visualization. His practice covers architectural models, shop drawings, coordination and quantity takeoffs, alongside architectural design and software training. His CV reports training more than 100 architecture and engineering students from several Syrian universities."
+  },
+  "education": [
+    {
+      "degree": {
+        "ar": "بكالوريوس في الهندسة المعمارية",
+        "en": "Bachelor of Architectural Engineering"
+      },
+      "institution": "WPU"
+    }
+  ],
+  "experience": [
+    {
+      "startYear": 2021,
+      "endYear": null,
+      "role": {
+        "ar": "مصمم معماري ومختص BIM (عمل حر ومشاريع)",
+        "en": "BIM & Architectural Designer (Freelance / Project-Based)"
+      },
+      "summary": {
+        "ar": "نمذجة المشاريع وتنسيقها باستخدام Revit، وإعداد المخططات التنفيذية والتفاصيل الفنية ومخططات المساقط، والإشراف الميداني وضمان الجودة، والإظهار المعماري وحصر الكميات.",
+        "en": "BIM modeling and coordination in Revit, shop drawings and technical detailing, floor plans, site supervision and quality assurance, architectural visualization and quantity takeoffs."
+      },
+      "focus": "practice"
+    },
+    {
+      "startYear": 2022,
+      "endYear": null,
+      "role": {
+        "ar": "مدرّب معماري وبرمجيات معتمد (مراكز تدريب متعددة وعبر الإنترنت)",
+        "en": "Certified Architectural & Software Instructor (Multiple Training Centers & Online)"
+      },
+      "summary": {
+        "ar": "تدريب الطلاب على Revit وAutoCAD و3ds Max، وتدريس مبادئ التصميم اليدوي والمفاهيم المعمارية والتكامل الإنشائي والتصميم العمراني، وتطوير المناهج والإشراف التدريبي.",
+        "en": "Training in Revit, AutoCAD and 3ds Max, manual design principles, advanced architectural concepts, structural layout integration, urban design, curriculum development and mentorship."
+      },
+      "focus": "teaching"
+    }
+  ],
+  "certifications": [
+    {
+      "date": "2022-06",
+      "name": {
+        "ar": "شهادة التصميم المعماري",
+        "en": "Architectural Design Certificate"
+      },
+      "issuer": "Vision Centre"
+    }
+  ],
+  "experienceHighlights": [
+    {
+      "value": "100+",
+      "label": {
+        "ar": "طالب في تخصصات العمارة والهندسة تلقّوا التدريب",
+        "en": "Architecture and engineering students trained"
+      }
+    },
+    {
+      "value": "4+",
+      "label": {
+        "ar": "سنوات من الخبرة التدريبية بحسب السيرة الذاتية",
+        "en": "Years of training experience reported in CV"
+      }
+    }
+  ],
+  "software": [
+    "Autodesk Revit",
+    "AutoCAD",
+    "3ds Max",
+    "SketchUp",
+    "Lumion",
+    "D5 Render",
+    "Adobe Photoshop"
+  ],
+  "expertise": {
+    "ar": [
+      "التصميم المعماري",
+      "نمذجة معلومات البناء (BIM)",
+      "المخططات التنفيذية",
+      "التنسيق المعماري",
+      "الإظهار المعماري ثلاثي الأبعاد",
+      "الإظهار بالذكاء الاصطناعي",
+      "حصر الكميات الداخلية والخارجية والإنشائية",
+      "الإشراف الميداني وضمان الجودة",
+      "إعداد المناهج والتوجيه التدريبي"
+    ],
+    "en": [
+      "Architectural Design",
+      "Building Information Modeling (BIM)",
+      "Shop Drawings",
+      "Architectural Coordination",
+      "3D Architectural Visualization",
+      "AI Rendering",
+      "Interior, Exterior and Structural Quantity Takeoffs",
+      "Site Supervision and Quality Assurance",
+      "Curriculum Development and Mentorship"
+    ]
+  },
+  "trainingAreas": {
+    "ar": [
+      "Revit وBIM",
+      "AutoCAD",
+      "3ds Max",
+      "التصميم المعماري",
+      "التصميم اليدوي",
+      "التكامل الإنشائي",
+      "التصميم العمراني"
+    ],
+    "en": [
+      "Revit and BIM",
+      "AutoCAD",
+      "3ds Max",
+      "Architectural design",
+      "Manual design",
+      "Structural integration",
+      "Urban design"
+    ]
+  },
+  "languages": [
+    {
+      "language": {
+        "ar": "العربية",
+        "en": "Arabic"
+      },
+      "level": {
+        "ar": "اللغة الأم",
+        "en": "Native"
+      }
+    },
+    {
+      "language": {
+        "ar": "الإنجليزية",
+        "en": "English"
+      },
+      "level": "B2"
+    }
+  ]
+}

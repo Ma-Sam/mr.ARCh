@@ -1,0 +1,202 @@
+---
+import { getImage } from 'astro:assets';
+import Visual from './Visual.astro';
+import { getVisual } from '../media';
+import { local, type Entry, type Copy, type Lang } from '../content';
+
+interface Props { frames: NonNullable<Entry['gallery']>; videos?: Entry['videos']; lang: Lang; }
+const { frames, videos = [], lang } = Astro.props;
+const t = (copy: Copy) => local(lang, copy);
+const images = await Promise.all(frames.map(async frame => {
+  const source = getVisual(frame.image);
+  return {...frame, full:await getImage({src:source,width:source.width,format:'webp'})};
+}));
+const clips = await Promise.all(videos.map(async clip => {
+  const source = getVisual(clip.poster);
+  return {...clip, preview:await getImage({src:source,width:source.width,format:'webp'})};
+}));
+---
+<student-gallery>
+  {clips.length > 0 && <section class="project-clips" aria-labelledby="project-clips-title">
+    <h2 id="project-clips-title">{t(['Project videos','مقاطع المشروع'])}</h2>
+    {clips.map((clip,i) => <figure class="project-clip">
+      <video controls playsinline preload="none" poster={clip.preview.src} aria-label={t(clip.title)} aria-describedby={'project-clip-desc-' + i}>
+        <source src={clip.src} type="video/mp4" />
+        <a href={clip.src}>{t(['Open MP4','شاهد الفيديو'])}</a>
+      </video>
+      <figcaption>
+        <h3>{t(clip.title)}</h3>
+        <p id={'project-clip-desc-' + i}>{t(clip.description)}</p>
+        <a href={clip.src} class="text-link" data-media="video" data-poster={clip.preview.src} data-title={t(clip.title)} data-description={t(clip.description)}>{t(['Open video in gallery','شاهد الفيديو بحجم أكبر'])}</a>
+      </figcaption>
+    </figure>)}
+  </section>}
+
+  <h2 id="project-stills-title">{t(['Project views','صور المشروع'])}</h2>
+  <div class="student-thumbnails" aria-labelledby="project-stills-title">
+    {images.map(frame => <figure>
+      <a class="gallery-frame" href={frame.full.src} data-media="image" data-title={t(frame.alt)} aria-label={t(['Open enlarged view','كبّر الصورة']) + ' · ' + t(frame.alt)}>
+        <Visual name={frame.image} alt={t(frame.alt)} sizes="(min-width: 1024px) 44vw, (min-width: 768px) 48vw, 100vw" />
+      </a>
+      <figcaption>{t(frame.alt)}</figcaption>
+    </figure>)}
+  </div>
+
+  <dialog class="gallery-dialog dark" aria-labelledby="gallery-dialog-title">
+    <div class="gallery-shell">
+    <div class="gallery-tools">
+      <h3 id="gallery-dialog-title">{t(['Project gallery','معرض المشروع'])}</h3>
+      <div class="gallery-actions">
+        <button class="button outline" type="button" data-fullscreen aria-pressed="false">{t(['Fullscreen','ملء الشاشة'])}</button>
+        <button class="button outline" type="button" data-close autofocus>{t(['Close','إغلاق'])}</button>
+      </div>
+    </div>
+    <figure>
+      <div class="gallery-stage" tabindex="0" role="region" aria-label={t(['Media preview','عرض الصور والفيديو'])}>
+        <img alt="" data-preview hidden />
+        <video controls playsinline preload="none" data-video hidden aria-describedby="gallery-caption"></video>
+      </div>
+      <figcaption id="gallery-caption" data-caption></figcaption>
+    </figure>
+    <div class="gallery-controls">
+      <div class="gallery-tools">
+        <button class="button outline" type="button" data-prev>{t(['Previous','السابق'])}</button>
+        <p class="gallery-position" role="status" aria-atomic="true"></p>
+        <button class="button outline" type="button" data-next>{t(['Next','التالي'])}</button>
+      </div>
+      <div class="gallery-actions gallery-zoom" role="group" aria-label={t(['Image zoom','تكبير الصورة'])} hidden>
+        <button class="button outline" type="button" data-zoom-out aria-label={t(['Zoom out','تصغير'])}>−</button>
+        <button class="button outline" type="button" data-reset aria-label={t(['Reset zoom','إعادة ضبط التكبير'])}>100%</button>
+        <button class="button outline" type="button" data-zoom-in aria-label={t(['Zoom in','تكبير'])}>+</button>
+      </div>
+    </div>
+    </div>
+  </dialog>
+</student-gallery>
+<script>
+  class StudentGallery extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog')!;
+      if (typeof dialog.showModal !== 'function') return;
+      const frames = Array.from(this.querySelectorAll<HTMLAnchorElement>('[data-media]'));
+      const stage = dialog.querySelector<HTMLElement>('.gallery-stage')!;
+      const preview = dialog.querySelector<HTMLImageElement>('[data-preview]')!;
+      const video = dialog.querySelector<HTMLVideoElement>('[data-video]')!;
+      const caption = dialog.querySelector<HTMLElement>('[data-caption]')!;
+      const position = dialog.querySelector<HTMLElement>('.gallery-position')!;
+      const zoom = dialog.querySelector<HTMLElement>('.gallery-zoom')!;
+      const zoomOut = dialog.querySelector<HTMLButtonElement>('[data-zoom-out]')!;
+      const zoomIn = dialog.querySelector<HTMLButtonElement>('[data-zoom-in]')!;
+      const reset = dialog.querySelector<HTMLButtonElement>('[data-reset]')!;
+      const fullscreen = dialog.querySelector<HTMLButtonElement>('[data-fullscreen]')!;
+      const shell = dialog.querySelector<HTMLElement>('.gallery-shell')!;
+      const language = document.documentElement.lang;
+      const number = new Intl.NumberFormat(language);
+      const percent = new Intl.NumberFormat(language, {style:'percent'});
+      const rtl = document.documentElement.dir === 'rtl';
+      const scales = [1, 1.5, 2, 3];
+      let active = 0;
+      let scaleIndex = 0;
+      let opener: HTMLAnchorElement | undefined;
+
+      const setZoom = (index: number) => {
+        scaleIndex = Math.max(0, Math.min(scales.length - 1, index));
+        const scale = scales[scaleIndex];
+        stage.classList.toggle('is-zoomed', scale > 1);
+        stage.style.setProperty('--image-scale', String(scale));
+        reset.textContent = percent.format(scale);
+        zoomOut.setAttribute('aria-disabled', String(scaleIndex === 0));
+        zoomIn.setAttribute('aria-disabled', String(scaleIndex === scales.length - 1));
+      };
+
+      const stopVideo = () => {
+        if (!video.hasAttribute('src')) return;
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      };
+
+      const show = (index: number) => {
+        active = (index + frames.length) % frames.length;
+        const frame = frames[active];
+        const isVideo = frame.dataset.media === 'video';
+        const title = frame.dataset.title ?? '';
+        stopVideo();
+        setZoom(0);
+        stage.scrollTo(0,0);
+        preview.hidden = isVideo;
+        video.hidden = zoom.hidden = true;
+        if (isVideo) {
+          video.poster = frame.dataset.poster ?? '';
+          video.setAttribute('aria-label', title);
+          video.src = frame.href;
+          video.hidden = false;
+          preview.removeAttribute('src');
+        } else {
+          preview.alt = title;
+          preview.src = frame.href;
+          zoom.hidden = false;
+        }
+        caption.textContent = frame.dataset.description ?? title;
+        position.textContent = number.format(active + 1) + ' / ' + number.format(frames.length);
+      };
+
+      frames.forEach((frame, index) => {
+        frame.setAttribute('aria-haspopup', 'dialog');
+        frame.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          opener = frame;
+          this.querySelectorAll<HTMLVideoElement>('.project-clip video').forEach(player => player.pause());
+          show(index);
+          dialog.showModal();
+        });
+      });
+      dialog.querySelector('[data-prev]')?.addEventListener('click', () => show(active - 1));
+      dialog.querySelector('[data-next]')?.addEventListener('click', () => show(active + 1));
+      dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+      zoomOut.addEventListener('click', () => setZoom(scaleIndex - 1));
+      zoomIn.addEventListener('click', () => setZoom(scaleIndex + 1));
+      reset.addEventListener('click', () => setZoom(0));
+
+      const showExpanded = (expanded: boolean) => {
+        dialog.classList.toggle('gallery-expanded', expanded);
+        fullscreen.setAttribute('aria-pressed', String(expanded || document.fullscreenElement === shell));
+      };
+      fullscreen.addEventListener('click', async () => {
+        if (dialog.classList.contains('gallery-expanded')) {
+          showExpanded(false);
+          return;
+        }
+        try {
+          if (document.fullscreenElement === shell) await document.exitFullscreen();
+          else if (document.fullscreenEnabled) await shell.requestFullscreen();
+          else showExpanded(true);
+        } catch {
+          showExpanded(document.fullscreenElement !== shell);
+        }
+      });
+      dialog.addEventListener('fullscreenchange', () => {
+        fullscreen.setAttribute('aria-pressed', String(dialog.classList.contains('gallery-expanded') || document.fullscreenElement === shell));
+      });
+      dialog.addEventListener('close', () => {
+        stopVideo();
+        if (document.fullscreenElement === shell) void document.exitFullscreen().catch(() => undefined);
+        showExpanded(false);
+        opener?.focus();
+      });
+      dialog.addEventListener('keydown', event => {
+        if (event.target === video || (event.target === stage && scaleIndex > 0)) return;
+        if (!preview.hidden && ['+','=','-','0'].includes(event.key)) {
+          event.preventDefault();
+          setZoom(event.key === '0' ? 0 : scaleIndex + (event.key === '-' ? -1 : 1));
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          const forward = rtl ? event.key === 'ArrowLeft' : event.key === 'ArrowRight';
+          show(active + (forward ? 1 : -1));
+        }
+      });
+    }
+  }
+  customElements.define('student-gallery', StudentGallery);
+</script>

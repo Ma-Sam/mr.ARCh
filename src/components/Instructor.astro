@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../media/instructor/firas-alsaghir.png';
+import instructor from '../data/instructor.json';
+import { cvPdf, instructorCopy as copy } from '../data/instructor-copy';
+import { local, pages, url, type Copy, type Lang } from '../content';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (value: Copy) => local(lang, value);
+const date = new Intl.DateTimeFormat(lang, {month:'long', year:'numeric', timeZone:'UTC'});
+const year = new Intl.NumberFormat(lang, {useGrouping:false});
+const teaching = instructor.experience.find(item => item.focus === 'teaching');
+const sections = [
+  ['biography', copy.biography],
+  ['experience', copy.experience],
+  ['qualifications', copy.education],
+  ['teaching', copy.teaching],
+  ['software', copy.software],
+] as const;
+---
+<div class="instructor-page">
+  <section class="instructor-hero dark">
+    <div class="wrap instructor-hero-inner">
+      <div class="instructor-intro">
+        <p class="eyebrow">{t(['Instructor · Professional CV','تعرّف على مدرّبك'])}</p>
+        <h1>{instructor.name[lang]}</h1>
+        <p class="instructor-role">{instructor.professionalTitle[lang]}</p>
+        <p class="lede">{t([copy.shortBio[0], 'يساعدك فراس على تطوير فكرتك المعمارية، من الرسم الأول إلى نموذج واضح وصور تشرح تصميمك.'])}</p>
+        <div class="actions">
+          <a class="button" href={cvPdf(lang)} download>{t(copy.download)}</a>
+          <a class="button outline" href={url(lang,'cv')}>{t(['Read CV','اقرأ السيرة الذاتية'])}</a>
+        </div>
+      </div>
+      <figure class="instructor-portrait">
+        <Image src={portrait} widths={[240,372]} sizes="(min-width: 768px) 372px, 85vw" format="webp" alt={t(['Portrait of Firas Alsaghir','صورة فراس الصغير'])} loading="eager" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <div class="instructor-index">
+    <nav class="wrap" aria-label={t(['On this page','في هذه الصفحة'])}>
+      {sections.map(([id,label]) => <a href={'#' + id}>{t(label)}</a>)}
+    </nav>
+  </div>
+
+  <div class="wrap section instructor-body">
+    <section class="instructor-section" id="biography" aria-labelledby="biography-heading">
+      <div><h2 id="biography-heading">{t(copy.biography)}</h2><p>{instructor.bio[lang]}</p></div>
+      <div class="panel">
+        <h3>{t(['Areas of practice','مجالات الممارسة'])}</h3>
+        <ul class="expertise-list">{instructor.expertise[lang].map(topic => <li>{topic}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="instructor-section" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">{t(copy.experience)}</h2>
+      <ol class="career-entries">
+        {instructor.experience.map(item => <li>
+          <div class="career-date"><time datetime={String(item.startYear)}>{year.format(item.startYear)}</time><p class="meta">{t(copy.startYear)}</p></div>
+          <div><h3>{item.role[lang]}</h3><p>{item.summary[lang]}</p></div>
+        </li>)}
+      </ol>
+    </section>
+
+    <section class="instructor-section" id="qualifications" aria-labelledby="qualifications-heading">
+      <h2 id="qualifications-heading">{t(copy.education)}</h2>
+      <div class="qualification-grid">
+        <div class="panel">
+          <h3>{t(['Degree','الدرجة العلمية'])}</h3>
+          {instructor.education.map(item => <p>{item.degree[lang]}<br /><bdi>{item.institution}</bdi> <span class="meta">· {t(['As listed in the CV','كما ورد في السيرة الذاتية'])}</span></p>)}
+        </div>
+        <div class="panel">
+          <h3>{t(copy.certification)}</h3>
+          {instructor.certifications.map(item => <p>{item.name[lang]}<br /><bdi>{item.issuer}</bdi> · <time datetime={item.date}>{date.format(new Date(item.date + '-01T00:00:00Z'))}</time></p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="instructor-section" id="teaching" aria-labelledby="teaching-heading">
+      <div>
+        <h2 id="teaching-heading">{t(copy.teaching)}</h2>
+        {teaching && <p>{teaching.summary[lang]}</p>}
+        <ul class="tag-list">{instructor.trainingAreas[lang].map(topic => <li>{topic}</li>)}</ul>
+        <a class="text-link" href={url(lang,'student-works')}>{t(pages['student-works'])} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="panel">
+        <h3>{t(['Teaching in figures','التدريب بالأرقام'])}</h3>
+        <p class="meta">{t(['Figures reported in the CV.','الأرقام بحسب السيرة الذاتية.'])}</p>
+        <dl class="instructor-stats">{instructor.experienceHighlights.map(item => <div><dt>{item.label[lang]}</dt><dd><bdi>{item.value}</bdi></dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section class="instructor-section" id="software" aria-labelledby="software-heading">
+      <div>
+        <h2 id="software-heading">{t(copy.software)}</h2>
+        <ul class="tag-list">{instructor.software.map(tool => <li><bdi>{tool}</bdi></li>)}</ul>
+      </div>
+      <div>
+        <h3>{t(copy.languages)}</h3>
+        <ul class="tag-list">{instructor.languages.map(item => <li>{item.language[lang]} · <bdi>{typeof item.level === 'string' ? item.level : item.level[lang]}</bdi></li>)}</ul>
+      </div>
+    </section>
+  </div>
+</div>

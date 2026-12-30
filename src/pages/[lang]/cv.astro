@@ -1,0 +1,111 @@
+---
+import type { GetStaticPaths } from 'astro';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/noto-naskh-arabic';
+import '@fontsource-variable/noto-sans-arabic';
+import '../../styles/global.css';
+import instructor from '../../data/instructor.json';
+import { cvPdf, instructorCopy as copy } from '../../data/instructor-copy';
+import { languages, local, url, type Copy, type Lang } from '../../content';
+
+export const getStaticPaths = (() => languages.map(lang => ({params:{lang}, props:{lang}}))) satisfies GetStaticPaths;
+const {lang} = Astro.props as {lang: Lang};
+const t = (value: Copy) => local(lang, value);
+const other = lang === 'ar' ? 'en' : 'ar';
+const date = new Intl.DateTimeFormat(lang, {month:'long', year:'numeric', timeZone:'UTC'});
+const year = new Intl.NumberFormat(lang, {useGrouping:false});
+const title = instructor.name[lang] + ' | ' + t(copy.cv);
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <link rel="icon" href="/images/brand/logo-symbol-reference.png" type="image/png" />
+    <link rel="alternate" hreflang={other} href={url(other,'cv')} />
+  </head>
+  <body>
+    <nav class="wrap cv-actions actions" aria-label={t(['Curriculum vitae options','خيارات السيرة الذاتية'])}>
+      <a class="button outline" href={url(lang,'professor')}>{t(['Back to profile','العودة إلى الملف المهني'])}</a>
+      <a class="button" href={cvPdf(lang)} download>{t(copy.download)}</a>
+      <a class="button outline" href={url(other,'cv')} lang={other} hreflang={other}>{t(['العربية','English'])}</a>
+    </nav>
+    <main class="cv-sheet">
+      <header class="cv-header">
+        <img src="/images/brand/logo-horizontal-reference.png" width="147" height="38" alt="MR.ARCH Academy" />
+        <p class="eyebrow">{t(copy.cv)}</p>
+        <h1>{instructor.name[lang]}</h1>
+        <p class="cv-role">{instructor.professionalTitle[lang]}</p>
+      </header>
+      <section>
+        <h2>{t(copy.biography)}</h2>
+        <p>{t(copy.shortBio)}</p>
+      </section>
+      <section>
+        <h2>{t(copy.experience)}</h2>
+        {instructor.experience.map(item => <article>
+          <h3>{item.role[lang]}</h3>
+          <p class="meta"><time datetime={String(item.startYear)}>{year.format(item.startYear)}</time> · {t(copy.startYear)}</p>
+          <p>{item.summary[lang]}</p>
+        </article>)}
+      </section>
+      <div class="cv-columns">
+        <section>
+          <h2>{t(copy.education)}</h2>
+          {instructor.education.map(item => <p>{item.degree[lang]} · <bdi>{item.institution}</bdi></p>)}
+        </section>
+        <section>
+          <h2>{t(copy.certification)}</h2>
+          {instructor.certifications.map(item => <p>{item.name[lang]} · <bdi>{item.issuer}</bdi> · <time datetime={item.date}>{date.format(new Date(item.date + '-01T00:00:00Z'))}</time></p>)}
+        </section>
+      </div>
+      <section>
+        <h2>{t(['Teaching areas','مجالات التدريب'])}</h2>
+        <p>{instructor.trainingAreas[lang].join(' · ')}</p>
+      </section>
+      <section>
+        <h2>{t(copy.software)}</h2>
+        <p>{instructor.software.map((tool,index) => <><bdi>{tool}</bdi>{index < instructor.software.length - 1 && ' · '}</>)}</p>
+      </section>
+      <section>
+        <h2>{t(copy.languages)}</h2>
+        <ul class="cv-languages">{instructor.languages.map(item => <li>{item.language[lang]} · <bdi>{typeof item.level === 'string' ? item.level : item.level[lang]}</bdi></li>)}</ul>
+      </section>
+    </main>
+  </body>
+</html>
+<style is:global>
+  .cv-actions { padding-block: 1.5rem; }
+  .cv-sheet { flex: initial; width: min(100% - 2rem, 49rem); margin: 0 auto 2rem; padding: clamp(1.25rem, 4vw, 3rem); background: var(--paper); border: 1px solid var(--line); }
+  .cv-header { border-block-end: 2px solid var(--blue); padding-block-end: 1rem; }
+  .cv-header img { margin-block-end: 1rem; }
+  .cv-header h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+  .cv-role { color: var(--navy); font-weight: 700; }
+  .cv-sheet section { margin-block-start: 1rem; }
+  .cv-sheet h2 { font-size: 1.35rem; }
+  .cv-sheet h3 { font: 700 1rem/1.45 var(--body); }
+  .cv-sheet article + article { margin-block-start: .8rem; }
+  .cv-sheet article .meta { margin-block-end: .3rem; }
+  .cv-columns { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+  .cv-languages { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:.3rem 1rem; }
+  @media screen and (max-width: 520px) { .cv-columns { grid-template-columns: minmax(0,1fr); gap:0; } }
+  @page { size: A4; margin: 15mm 17mm; }
+  @media print {
+    html,body { background:#fff; }
+    body { display:block; min-height:0; font-size:10pt; line-height:1.55; }
+    .cv-actions { display:none; }
+    .cv-sheet { margin:0; padding:0; border:0; background:#fff; width:auto; }
+    .cv-header { padding-block-end:8pt; }
+    .cv-header img { width:100pt; margin-block-end:8pt; }
+    .cv-header h1 { font-size:30pt; }
+    .cv-header .eyebrow,.cv-sheet .meta { font-size:8.5pt; }
+    .cv-sheet section { margin-block-start:8pt; }
+    .cv-sheet h2 { font-size:14pt; }
+    .cv-sheet h3 { font-size:10pt; }
+    .cv-sheet h2,.cv-sheet h3 { break-after:avoid; }
+    .cv-sheet article,.cv-columns { break-inside:avoid; }
+  }
+</style>

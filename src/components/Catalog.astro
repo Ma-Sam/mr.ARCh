@@ -1,0 +1,56 @@
+---
+import Card from './Card.astro';
+import { local, courses, projects, studentWorks, type Lang, type Page } from '../content';
+interface Props { lang: Lang; section: Extract<Page, 'portfolio' | 'courses' | 'student-works'>; }
+const { lang, section } = Astro.props;
+const t = (pair: Parameters<typeof local>[1]) => local(lang, pair);
+const isCourse = section === 'courses';
+const items = isCourse ? courses : section === 'student-works' ? studentWorks : [...studentWorks, ...projects];
+const filters = [...new Set(items.map(item => t(item.category)))];
+const extra = isCourse ? {key: t(['Beginner','مبتدئ']), label: t(['Beginner','مبتدئ'])}
+  : section === 'portfolio' ? {key: 'concept', label: t(['Concepts','تصوّرات'])} : undefined;
+---
+<catalog-filter>
+  <div class="catalog-controls" hidden>
+    <div class="chips" role="group" aria-label={t(['Filter results','اختر المجال'])}>
+      <button type="button" data-filter="" aria-pressed="true">{isCourse ? t(['All courses','كل الدورات']) : t(['All projects','كل المشاريع'])}</button>
+      {filters.map(filter => <button type="button" data-filter={filter} aria-pressed="false">{filter}</button>)}
+      {extra && <button type="button" data-filter={extra.key} aria-pressed="false">{extra.label}</button>}
+    </div>
+    <label class="search"><span class="sr-only">{isCourse ? t(['Search courses','ابحث باسم دورة أو موضوع']) : t(['Search projects','ابحث باسم مشروع أو فكرة'])}</span><input type="search" placeholder={isCourse ? t(['Search courses','ابحث عن دورة']) : t(['Search projects','ابحث عن مشروع'])} /></label>
+  </div>
+  <p class="sr-only" role="status" data-count data-label={t(['Results','النتائج'])}></p>
+  <div class="cards">{items.map(entry => <Card {entry} {lang} {section} catalog />)}</div>
+  <div class="panel empty" hidden><h2>{t(['No results found','لم نجد ما تبحث عنه'])}</h2><p>{t(['Try another search or clear the filters.','جرّب كلمة ثانية أو اعرض كل النتائج.'])}</p><button class="button outline" type="button" data-clear>{t(['Clear filters','اعرض كل النتائج'])}</button></div>
+</catalog-filter>
+<script>
+  class CatalogFilter extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector<HTMLElement>('.catalog-controls')!;
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+      const search = this.querySelector<HTMLInputElement>('input')!;
+      const cards = this.querySelectorAll<HTMLElement>('[data-card]');
+      const empty = this.querySelector<HTMLElement>('.empty')!;
+      const status = this.querySelector<HTMLElement>('[data-count]')!;
+      let filter = '';
+      const update = () => {
+        const query = search.value.trim().toLocaleLowerCase();
+        let count = 0;
+        cards.forEach(card => {
+          const matches = !filter || [card.dataset.kind, card.dataset.category, card.dataset.level].includes(filter);
+          card.hidden = !matches || !card.dataset.search?.toLocaleLowerCase().includes(query);
+          if (!card.hidden) count++;
+        });
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
+        empty.hidden = count > 0;
+        status.textContent = status.dataset.label + ' ' + count.toLocaleString(document.documentElement.lang);
+      };
+      buttons.forEach(button => button.addEventListener('click', () => { filter = button.dataset.filter ?? ''; update(); }));
+      search.addEventListener('input', update);
+      this.querySelector('[data-clear]')?.addEventListener('click', () => { filter = ''; search.value = ''; update(); search.focus(); });
+      controls.hidden = false;
+      update();
+    }
+  }
+  customElements.define('catalog-filter', CatalogFilter);
+</script>
